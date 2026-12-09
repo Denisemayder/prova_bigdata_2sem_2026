@@ -11,6 +11,7 @@ def main():
         "wordcount", "stream", "nosql", "rdd", "sql",
         "ml", "nlp", "dw", "viz", "pipeline", "api"
     ])
+
     parser.add_argument("--input", type=str, required=True)
     parser.add_argument("--output", type=str)
     parser.add_argument("--port", type=int, default=8000)
@@ -29,6 +30,10 @@ def main():
 
     elif args.estagio == "stream":
         from src.stream import run
+        run(args.input, args.output)
+
+    elif args.estagio == "nosql":
+        from src.nosql import run
         run(args.input, args.output)
 
     else:
