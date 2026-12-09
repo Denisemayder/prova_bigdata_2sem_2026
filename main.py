@@ -36,6 +36,10 @@ def main():
         from src.nosql import run
         run(args.input, args.output)
 
+    elif args.estagio == "rdd":
+        from src.rdd import run
+        run(args.input, args.output)
+
     else:
         parser.error(f"Estágio ainda não implementado: {args.estagio}")
 
