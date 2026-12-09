@@ -26,6 +26,11 @@ def main():
     if args.estagio == "wordcount":
         from src.wordcount import run
         run(args.input, args.output)
+
+    elif args.estagio == "stream":
+        from src.stream import run
+        run(args.input, args.output)
+
     else:
         parser.error(f"Estágio ainda não implementado: {args.estagio}")
 
