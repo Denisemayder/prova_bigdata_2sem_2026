@@ -23,10 +23,11 @@ def main():
     if args.estagio != "api" and not args.output:
         parser.error("--output é obrigatório, exceto para o estágio api")
 
-    print(f"Estágio: {args.estagio}")
-    print(f"Entrada: {args.input}")
-    print(f"Saída: {args.output}")
-    print(f"Porta: {args.port}")
+    if args.estagio == "wordcount":
+        from src.wordcount import run
+        run(args.input, args.output)
+    else:
+        parser.error(f"Estágio ainda não implementado: {args.estagio}")
 
 
 if __name__ == "__main__":
