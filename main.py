@@ -52,6 +52,10 @@ def main():
         from src.nlp import run
         run(args.input, args.output)
 
+    elif args.estagio == "dw":
+        from src.dw import run
+        run(args.input, args.output)
+
     else:
         parser.error(f"Estágio ainda não implementado: {args.estagio}")
 
