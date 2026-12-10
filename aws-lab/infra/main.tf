@@ -3,6 +3,8 @@ resource "aws_glue_catalog_database" "mercadofacil" {
 }
 
 resource "aws_glue_job" "etl" {
+  depends_on = [aws_s3_object.etl_script]
+
   name              = "${var.project_name}-etl"
   role_arn          = var.lab_role_arn
   glue_version      = "4.0"
@@ -32,6 +34,8 @@ resource "aws_glue_job" "etl" {
 }
 
 resource "aws_glue_crawler" "gold" {
+  depends_on = [terraform_data.bucket]
+
   name          = "${var.project_name}-crawler"
   database_name = aws_glue_catalog_database.mercadofacil.name
   role          = var.lab_role_arn
