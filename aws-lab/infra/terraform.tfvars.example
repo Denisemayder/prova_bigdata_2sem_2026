@@ -1,0 +1,5 @@
+bucket_name       = "mercadofacil-6325028-exemplo"
+lab_role_arn      = "arn:aws:iam::123456789012:role/LabRole"
+project_name      = "mercadofacil-6325028"
+number_of_workers = 2
+worker_type       = "G.1X"
